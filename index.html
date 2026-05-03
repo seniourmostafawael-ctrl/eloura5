@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إيلورا سنتر – Èloura Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #c8b8e8;
+    --lavender-light: #e8dff6;
+    --lavender-deep: #9b7ec8;
+    --purple-dark: #5a3d8a;
+    --purple-accent: #7c5cbf;
+    --peach: #f2c4b8;
+    --peach-light: #fce8e2;
+    --peach-mid: #e8a898;
+    --pink: #e8b4c8;
+    --pink-light: #fae8f0;
+    --blush: #f5e0e8;
+    --cream: #fdfaf8;
+    --white: #ffffff;
+    --text-dark: #2d1f3d;
+    --text-mid: #6b4f7a;
+    --text-light: #9b82b0;
+    --border: rgba(200,184,232,0.3);
+    --shadow-soft: 0 8px 40px rgba(124,92,191,0.12);
+    --shadow-hover: 0 16px 60px rgba(124,92,191,0.22);
+    --gradient-main: linear-gradient(135deg, #f5e8f8 0%, #fce8e2 50%, #e8dff6 100%);
+    --gradient-hero: linear-gradient(160deg, #ede0f8 0%, #fce8e2 40%, #f0e8f8 80%, #fae4ee 100%);
+    --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(248,240,255,0.6) 100%);
+    --gradient-section: linear-gradient(180deg, #fdfaf8 0%, #f8f0fc 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--lavender-light); }
+  ::-webkit-scrollbar-thumb { background: var(--lavender-deep); border-radius: 3px; }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(253,250,248,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+  }
+  header.scrolled {
+    height: 68px;
+    box-shadow: var(--shadow-soft);
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-logo img {
+    height: 54px;
+    width: auto;
+    filter: drop-shadow(0 2px 8px rgba(124,92,191,0.15));
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  nav a {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+    white-space: nowrap;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple-accent), var(--peach-mid));
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  nav a:hover { color: var(--purple-accent); }
+  nav a:hover::after { transform: scaleX(1); }
+  .header-cta {
+    background: linear-gradient(135deg, var(--purple-accent), var(--peach-mid));
+    color: white;
+    padding: 10px 28px;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(124,92,191,0.3);
+    white-space: nowrap;
+  }
+  .header-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124,92,191,0.4);
+  }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--purple-accent);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--gradient-hero);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 40px 60px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,184,232,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float1 8s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(242,196,184,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float2 10s ease-in-out infinite;
+  }
+  @keyframes float1 {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(-30px, 30px) scale(1.05); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.08); }
+  }
+  .hero-content {
+    text-align: center;
+    z-index: 2;
+    max-width: 800px;
+    animation: fadeInUp 1s ease forwards;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border);
+    color: var(--purple-accent);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(10px);
+    letter-spacing: 0.5px;
+  }
+  .hero-badge::before { content: '✦'; font-size: 10px; }
+  .hero-logo-center {
+    margin-bottom: 28px;
+    animation: fadeInUp 1s ease 0.2s both;
+  }
+  .hero-logo-center img {
+    height: 110px;
+    width: auto;
+    filter: drop-shadow(0 4px 20px rgba(124,92,191,0.2));
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 700;
+    line-height: 1.15;
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--peach-mid) 60%, var(--purple-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    animation: fadeInUp 1s ease 0.3s both;
+  }
+  .hero h2 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--text-mid);
+    margin-bottom: 40px;
+    line-height: 1.7;
+    animation: fadeInUp 1s ease 0.4s both;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s ease 0.5s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple-accent), #9b7ec8);
+    color: white;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 30px rgba(124,92,191,0.35);
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(124,92,191,0.5);
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.8);
+    color: var(--purple-accent);
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid var(--lavender);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    background: white;
+    border-color: var(--purple-accent);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-light);
+    font-size: 12px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .hero-scroll::before {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--lavender-deep));
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 80px 40px; }
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple-accent);
+    background: var(--lavender-light);
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .section-title span {
+    background: linear-gradient(135deg, var(--purple-accent), var(--peach-mid));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple-accent), var(--peach-mid));
+    border-radius: 3px;
+    margin: 20px auto 0;
+  }
+
+  /* ─── HIGHLIGHTS / STATS ─── */
+  .highlights-strip {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-accent) 100%);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    text-align: center;
+  }
+  .highlight-item {
+    color: white;
+  }
+  .highlight-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .highlight-label {
+    font-size: 14px;
+    opacity: 0.85;
+    font-weight: 400;
+  }
+
+  /* ─── NUTRITION SECTION ─── */
+  .nutrition-section {
+    background: var(--gradient-section);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--purple-accent), var(--peach-mid));
+    border-radius: 24px 24px 0 0;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--lavender);
+  }
+  .service-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--lavender-light), var(--peach-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 20px rgba(200,184,232,0.4);
+  }
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .service-tag {
+    font-size: 12px;
+    color: var(--purple-accent);
+    background: var(--lavender-light);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+
+  /* ─── AESTHETICS SECTION ─── */
+  .aesthetics-section {
+    background: white;
+  }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--lavender-light);
+    color: var(--text-mid);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: linear-gradient(135deg, var(--purple-accent), var(--peach-mid));
+    color: white;
+    box-shadow: 0 4px 20px rgba(124,92,191,0.3);
+    transform: translateY(-2px);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+
+  .treatment-card {
+    background: linear-gradient(145deg, #fdfaff 0%, #f8f0fc 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 22px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .treatment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--lavender);
+  }
+  .treatment-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 20px; right: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple-accent), var(--peach-mid));
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .treatment-card:hover::after { opacity: 1; }
+  .treatment-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .treatment-name span { font-size: 20px; }
+  .treatment-benefits {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .treatment-benefits li {
+    font-size: 13px;
+    color: var(--text-light);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.5;
+  }
+  .treatment-benefits li::before {
+    content: '◦';
+    color: var(--purple-accent);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── HIJAMA SECTION ─── */
+  .hijama-section {
+    background: var(--gradient-section);
+  }
+  .hijama-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .hijama-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 24px rgba(124,92,191,0.07);
+  }
+  .hijama-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+  .hijama-icon {
+    font-size: 44px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .hijama-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+  .hijama-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .hijama-list li {
+    font-size: 14px;
+    color: var(--text-light);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(200,184,232,0.2);
+  }
+  .hijama-list li:last-child { border-bottom: none; }
+
+  /* ─── SERVICE HIGHLIGHTS ─── */
+  .highlights-section {
+    background: white;
+    text-align: center;
+  }
+  .highlights-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .bubble {
+    background: linear-gradient(135deg, var(--lavender-light), var(--peach-light));
+    color: var(--text-mid);
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  .bubble:hover {
+    background: linear-gradient(135deg, var(--purple-accent), var(--peach-mid));
+    color: white;
+    border-color: transparent;
+    transform: scale(1.05);
+    box-shadow: 0 6px 24px rgba(124,92,191,0.3);
+  }
+
+  /* ─── TEAM ─── */
+  .team-section {
+    background: var(--gradient-section);
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .team-card {
+    background: white;
+    border-radius: 24px;
+    padding: 36px 24px 28px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--lavender);
+  }
+  .team-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lavender), var(--peach));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 20px;
+    border: 3px solid white;
+    box-shadow: 0 4px 20px rgba(200,184,232,0.5);
+  }
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .team-role {
+    font-size: 13px;
+    color: var(--purple-accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .team-spec {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple-accent), var(--peach-mid));
+  }
+
+  /* ─── GALLERY ─── */
+  .gallery-section {
+    background: white;
+    overflow: hidden;
+  }
+  .gallery-note {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    background: var(--gradient-card);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .gallery-item:hover { transform: scale(1.03); box-shadow: var(--shadow-hover); }
+  .gallery-item:first-child { grid-column: span 2; }
+  .gallery-placeholder {
+    text-align: center;
+    color: var(--text-light);
+    padding: 20px;
+  }
+  .gallery-placeholder span { font-size: 40px; display: block; margin-bottom: 8px; }
+  .gallery-placeholder p { font-size: 13px; font-weight: 600; }
+  .gallery-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(90,61,138,0.8), transparent);
+    color: white;
+    padding: 16px 16px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-section {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-accent) 100%);
+    padding: 80px 40px;
+  }
+  .testimonials-section .section-title { color: white; }
+  .testimonials-section .section-title span { -webkit-text-fill-color: var(--peach-light); }
+  .testimonials-section .section-tag { background: rgba(255,255,255,0.15); color: white; }
+  .testimonials-section .divider { background: linear-gradient(90deg, var(--peach), var(--lavender-light)); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 24px;
+    padding: 32px 28px;
+    color: white;
+    transition: all 0.3s ease;
+  }
+  .testimonial-card:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-4px);
+  }
+  .stars {
+    color: #ffd700;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .testimonial-text {
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.92;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    font-weight: 700;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+
+  /* ─── BOOKING SECTION ─── */
+  .booking-section {
+    background: var(--gradient-section);
+    padding: 80px 40px;
+  }
+  .booking-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 32px;
+    padding: 48px 48px;
+    box-shadow: var(--shadow-hover);
+    border: 1px solid var(--border);
+  }
+  .booking-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-group.full { grid-column: span 2; }
+  .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-mid);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 14px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    color: var(--text-dark);
+    background: var(--cream);
+    transition: all 0.3s;
+    outline: none;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--purple-accent);
+    box-shadow: 0 0 0 4px rgba(124,92,191,0.1);
+    background: white;
+  }
+  .form-group textarea { resize: none; height: 100px; }
+  .btn-submit {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--purple-accent), #9b7ec8);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 14px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 30px rgba(124,92,191,0.35);
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(124,92,191,0.5);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: white;
+    padding: 80px 40px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: var(--gradient-card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .contact-item:hover { box-shadow: var(--shadow-soft); transform: translateX(-4px); }
+  .contact-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--lavender-light), var(--peach-light));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .contact-text h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .contact-text p, .contact-text a {
+    font-size: 14px;
+    color: var(--text-light);
+    text-decoration: none;
+    line-height: 1.6;
+    transition: color 0.2s;
+  }
+  .contact-text a:hover { color: var(--purple-accent); }
+  .map-container {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border);
+    height: 320px;
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.8);
+    padding: 60px 40px 30px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+  }
+  .footer-brand img { height: 60px; margin-bottom: 16px; filter: brightness(0) invert(1) opacity(0.9); }
+  .footer-brand p { font-size: 14px; opacity: 0.6; line-height: 1.8; }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links li a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links li a:hover { color: var(--peach); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.5;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .social-link {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.3s;
+  }
+  .social-link:hover {
+    background: linear-gradient(135deg, var(--purple-accent), var(--peach-mid));
+    transform: scale(1.1);
+  }
+
+  /* ─── FLOATING WHATSAPP ─── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    z-index: 999;
+    width: 60px; height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+    animation: pulse-wa 2s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); animation: none; }
+  .whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 6px 50px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.1); }
+  }
+
+  /* ─── BACK TO TOP ─── */
+  .back-to-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--purple-accent), var(--peach-mid));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(124,92,191,0.4);
+    opacity: 0;
+    transition: all 0.3s;
+    border: none;
+  }
+  .back-to-top.visible { opacity: 1; }
+  .back-to-top:hover { transform: translateY(-3px); }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 80px;
+    left: 0; right: 0;
+    background: rgba(253,250,248,0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: 20px 40px;
+    gap: 16px;
+    z-index: 999;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-nav a:hover { color: var(--purple-accent); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    nav, .header-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 60px 20px; }
+    .booking-wrapper { padding: 32px 24px; }
+    .booking-form { grid-template-columns: 1fr; }
+    .form-group.full, .btn-submit { grid-column: span 1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 2; }
+    .hero { padding: 100px 20px 60px; }
+    .highlights-strip { padding: 32px 20px; }
+    .tab-content.active { grid-template-columns: 1fr; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Success message */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--lavender-light), var(--peach-light));
+    border-radius: 14px;
+    color: var(--purple-accent);
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="main-header">
+  <div class="header-logo">
+    <img src="/mnt/user-data/uploads/3699.png" alt="Èloura Center Logo" onerror="this.style.display='none'">
+  </div>
+  <nav>
+    <a href="#nutrition">التغذية</a>
+    <a href="#aesthetics">التجميل</a>
+    <a href="#hijama">الحجامة</a>
+    <a href="#team">فريقنا</a>
+    <a href="#contact">تواصل</a>
+    <a href="#booking" class="header-cta">احجز الآن</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#nutrition" onclick="toggleMenu()">التغذية العلاجية</a>
+  <a href="#aesthetics" onclick="toggleMenu()">التجميل غير الجراحي</a>
+  <a href="#hijama" onclick="toggleMenu()">الحجامة والعلاج</a>
+  <a href="#team" onclick="toggleMenu()">فريق العمل</a>
+  <a href="#gallery" onclick="toggleMenu()">المعرض</a>
+  <a href="#contact" onclick="toggleMenu()">تواصل معنا</a>
+  <a href="#booking" onclick="toggleMenu()">احجز الآن →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">إيلورا سنتر – Èloura Center</div>
+    <div class="hero-logo-center">
+      <img src="/mnt/user-data/uploads/3699.png" alt="Èloura Center" onerror="this.outerHTML='<div style=\'font-family:Playfair Display,serif;font-size:48px;color:#7c5cbf;font-style:italic;\'>Èloura</div>'">
+    </div>
+    <h1>Your Beauty & Health<br>Start Here</h1>
+    <h2>مركز متخصص في التغذية العلاجية والتجميل غير الجراحي والحجامة</h2>
+    <div class="hero-buttons">
+      <a href="#booking" class="btn-primary">احجز الآن</a>
+      <a href="#contact" class="btn-secondary">تواصل معنا</a>
+    </div>
+  </div>
+  <div class="hero-scroll">اكتشف المزيد</div>
+</section>
+
+<!-- HIGHLIGHTS STRIP -->
+<div class="highlights-strip">
+  <div class="highlight-item">
+    <span class="highlight-num">500+</span>
+    <span class="highlight-label">عميل راضٍ</span>
+  </div>
+  <div class="highlight-item">
+    <span class="highlight-num">30+</span>
+    <span class="highlight-label">خدمة متخصصة</span>
+  </div>
+  <div class="highlight-item">
+    <span class="highlight-num">7</span>
+    <span class="highlight-label">متخصصين معتمدين</span>
+  </div>
+  <div class="highlight-item">
+    <span class="highlight-num">100%</span>
+    <span class="highlight-label">نتائج آمنة ومضمونة</span>
+  </div>
+</div>
+
+<!-- NUTRITION SECTION -->
+<section class="nutrition-section" id="nutrition">
+  <div class="section-header reveal">
+    <div class="section-tag">🥗 التغذية العلاجية</div>
+    <h2 class="section-title">خطط غذائية <span>مخصصة لكل حالة</span></h2>
+    <p class="section-desc">خطط غذائية مخصصة لكل حالة تحت إشراف متخصصين لتحسين الصحة والوصول لأفضل نتائج بطريقة آمنة.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">⚖️</div>
+      <div class="service-title">السمنة والنحافة</div>
+      <p class="service-desc">برامج متخصصة للوصول إلى الوزن المثالي بطرق علمية آمنة ومستدامة</p>
+      <div class="service-tags">
+        <span class="service-tag">تخسيس</span>
+        <span class="service-tag">زيادة وزن</span>
+        <span class="service-tag">BMI</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">👶</div>
+      <div class="service-title">تغذية الأطفال</div>
+      <p class="service-desc">خطط غذائية لدعم نمو الأطفال الصحي وتعزيز مناعتهم في مراحل العمر المختلفة</p>
+      <div class="service-tags">
+        <span class="service-tag">الرضع</span>
+        <span class="service-tag">الأطفال</span>
+        <span class="service-tag">المراهقون</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏥</div>
+      <div class="service-title">تغذية الأمراض</div>
+      <p class="service-desc">حلول غذائية علاجية لمرضى السكري، وأمراض القلب، وضغط الدم والحالات المزمنة</p>
+      <div class="service-tags">
+        <span class="service-tag">السكري</span>
+        <span class="service-tag">القلب</span>
+        <span class="service-tag">الضغط</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AESTHETICS SECTION -->
+<section class="aesthetics-section" id="aesthetics">
+  <div class="section-header reveal">
+    <div class="section-tag">💆‍♀️ التجميل غير الجراحي</div>
+    <h2 class="section-title">جمالك الطبيعي <span>في أحسن صورة</span></h2>
+    <p class="section-desc">تقنيات حديثة وآمنة لتجميل غير جراحي بنتائج مذهلة تحت إشراف متخصصين</p>
+    <div class="divider"></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('skin', this)">🌸 علاجات البشرة</button>
+    <button class="tab-btn" onclick="switchTab('hair', this)">💇‍♀️ علاجات الشعر</button>
+  </div>
+
+  <!-- SKIN TAB -->
+  <div class="tab-content active" id="tab-skin">
+    <div class="treatment-card">
+      <div class="treatment-name"><span>✨</span> جلسة تنظيف بشرة</div>
+      <ul class="treatment-benefits">
+        <li>تنظيف عميق للمسام</li>
+        <li>إزالة الرؤوس السوداء</li>
+        <li>تحسين نضارة البشرة</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>💨</span> جلسة أكسجين (Oxygen Facial)</div>
+      <ul class="treatment-benefits">
+        <li>ترطيب عميق للبشرة</li>
+        <li>تفتيح فوري وإشراقة طبيعية</li>
+        <li>تنشيط الدورة الدموية</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>⚡</span> الديرما بن (Dermapen)</div>
+      <ul class="treatment-benefits">
+        <li>تحفيز الكولاجين</li>
+        <li>تقليل آثار الحبوب والندبات</li>
+        <li>تحسين ملمس البشرة</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>💧</span> هيدرافيشيال (Hydrafacial)</div>
+      <ul class="treatment-benefits">
+        <li>تنظيف + تقشير + ترطيب في جلسة</li>
+        <li>تقليل المسام الواسعة</li>
+        <li>توحيد لون البشرة</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>🧪</span> التقشير الكيميائي</div>
+      <ul class="treatment-benefits">
+        <li>إزالة الطبقة الميتة</li>
+        <li>تفتيح التصبغات والكلف</li>
+        <li>تحسين ملمس البشرة</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>❄️</span> التقشير البارد</div>
+      <ul class="treatment-benefits">
+        <li>تفتيح آمن بدون تقشير قوي</li>
+        <li>مناسب للبشرة الحساسة</li>
+        <li>توحيد اللون</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>🩸</span> البلازما (PRP)</div>
+      <ul class="treatment-benefits">
+        <li>تجديد خلايا البشرة</li>
+        <li>تقليل التجاعيد</li>
+        <li>تحسين النضارة</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>💋</span> توريد الشفايف</div>
+      <ul class="treatment-benefits">
+        <li>لون وردي طبيعي</li>
+        <li>ترطيب الشفاه</li>
+        <li>تحسين المظهر العام</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>🌈</span> أوميجا لايت (Omega Light)</div>
+      <ul class="treatment-benefits">
+        <li>علاج حب الشباب</li>
+        <li>تهدئة الالتهابات</li>
+        <li>تحسين نضارة البشرة</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>⚡</span> هاي فريكونسي</div>
+      <ul class="treatment-benefits">
+        <li>قتل البكتيريا</li>
+        <li>تقليل حب الشباب</li>
+        <li>تنشيط الدورة الدموية</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>💎</span> تقشير كريستالي</div>
+      <ul class="treatment-benefits">
+        <li>إزالة الجلد الميت</li>
+        <li>تنعيم البشرة</li>
+        <li>تحسين الإشراقة</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>💉</span> سكين بوستر (Skin Booster)</div>
+      <ul class="treatment-benefits">
+        <li>ترطيب عميق</li>
+        <li>تحسين مرونة الجلد</li>
+        <li>نضارة فورية</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>✦</span> تقشير فوري</div>
+      <ul class="treatment-benefits">
+        <li>إشراقة سريعة</li>
+        <li>توحيد لون البشرة</li>
+        <li>تحسين الملمس</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>🌿</span> ديرما بلاننج (Dermaplaning)</div>
+      <ul class="treatment-benefits">
+        <li>إزالة الشعر الخفيف</li>
+        <li>تنعيم البشرة</li>
+        <li>تحسين امتصاص المنتجات</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HAIR TAB -->
+  <div class="tab-content" id="tab-hair">
+    <div class="treatment-card">
+      <div class="treatment-name"><span>✨</span> فرد علاجي بالكولاجين</div>
+      <ul class="treatment-benefits">
+        <li>تقوية الشعر</li>
+        <li>تقليل الهيشان</li>
+        <li>مظهر صحي ولامع</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>🖤</span> فرد الكافيار</div>
+      <ul class="treatment-benefits">
+        <li>تغذية عميقة</li>
+        <li>نعومة فائقة</li>
+        <li>حماية من التقصف</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>❄️</span> ترميم بارد</div>
+      <ul class="treatment-benefits">
+        <li>إصلاح الشعر التالف</li>
+        <li>ترطيب مكثف</li>
+        <li>استعادة الحيوية</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>🩸</span> بلازما للشعر (PRP)</div>
+      <ul class="treatment-benefits">
+        <li>تحفيز نمو الشعر</li>
+        <li>تقليل التساقط</li>
+        <li>زيادة الكثافة</li>
+      </ul>
+    </div>
+    <div class="treatment-card">
+      <div class="treatment-name"><span>🧬</span> ديرمابن + خلايا جذعية</div>
+      <ul class="treatment-benefits">
+        <li>تحفيز البصيلات</li>
+        <li>نمو شعر جديد</li>
+        <li>علاج الفراغات</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HIJAMA SECTION -->
+<section class="hijama-section" id="hijama">
+  <div class="section-header reveal">
+    <div class="section-tag">🩸 الحجامة والعلاج</div>
+    <h2 class="section-title">علاجات طبيعية <span>لصحة أفضل</span></h2>
+    <p class="section-desc">علاجات تقليدية وحديثة مجربة لتنشيط الجسم وتقوية المناعة وتخفيف الألم</p>
+    <div class="divider"></div>
+  </div>
+  <div class="hijama-grid">
+    <div class="hijama-card reveal">
+      <span class="hijama-icon">🩸</span>
+      <div class="hijama-title">الحجامة</div>
+      <ul class="hijama-list">
+        <li>تنشيط الدورة الدموية</li>
+        <li>تخفيف الألم</li>
+        <li>إزالة السموم</li>
+      </ul>
+    </div>
+    <div class="hijama-card reveal">
+      <span class="hijama-icon">🐝</span>
+      <div class="hijama-title">سم النحل</div>
+      <ul class="hijama-list">
+        <li>تقليل الالتهابات</li>
+        <li>تحسين المناعة</li>
+        <li>تنشيط الجسم</li>
+      </ul>
+    </div>
+    <div class="hijama-card reveal">
+      <span class="hijama-icon">🔥</span>
+      <div class="hijama-title">فوطة نارية</div>
+      <ul class="hijama-list">
+        <li>تحسين الدورة الدموية</li>
+        <li>تخفيف الشد العضلي</li>
+        <li>استرخاء عميق</li>
+      </ul>
+    </div>
+    <div class="hijama-card reveal">
+      <span class="hijama-icon">💆</span>
+      <div class="hijama-title">تدليك علاجي</div>
+      <ul class="hijama-list">
+        <li>تخفيف التوتر</li>
+        <li>علاج العضلات</li>
+        <li>تحسين الاستشفاء</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE HIGHLIGHTS -->
+<section class="highlights-section">
+  <div class="section-header reveal">
+    <div class="section-tag">⭐ تخصصاتنا</div>
+    <h2 class="section-title">أبرز <span>خدماتنا</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="highlights-bubbles reveal">
+    <div class="bubble">علاج حب الشباب</div>
+    <div class="bubble">تفتيح البشرة</div>
+    <div class="bubble">علاج التصبغات والكلف</div>
+    <div class="bubble">تقليل المسام الواسعة</div>
+    <div class="bubble">علاج جلد الوزة</div>
+    <div class="bubble">علاج تساقط الشعر</div>
+    <div class="bubble">علاج الفراغات</div>
+    <div class="bubble">تنعيم البشرة</div>
+    <div class="bubble">إشراقة طبيعية</div>
+  </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section class="team-section" id="team">
+  <div class="section-header reveal">
+    <div class="section-tag">👨‍⚕️ فريق العمل</div>
+    <h2 class="section-title">فريقنا من <span>المتخصصين</span></h2>
+    <p class="section-desc">نخبة من أفضل الأطباء والمتخصصين لتقديم رعاية استثنائية</p>
+    <div class="divider"></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">👨‍⚕️</div>
+      <div class="team-name">د. مصطفى وائل</div>
+      <div class="team-role">طبيب ومؤسس المركز</div>
+      <div class="team-spec">أخصائي تغذية علاجية وتجميل غير جراحي</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">👨‍⚕️</div>
+      <div class="team-name">د. وسام وائل</div>
+      <div class="team-role">ممارس عام</div>
+      <div class="team-spec">كلية الطب – جامعة سوهاج</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">👩‍⚕️</div>
+      <div class="team-name">د. ريهام رأفت</div>
+      <div class="team-role">طبيبة متخصصة</div>
+      <div class="team-spec">أخصائية تجميل</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">💆‍♀️</div>
+      <div class="team-name">مروة كمال</div>
+      <div class="team-role">خبيرة بشرة وشعر</div>
+      <div class="team-spec">أخصائية بشرة وشعر متخصصة</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">🩸</div>
+      <div class="team-name">ك. رنا سيد</div>
+      <div class="team-role">معالجة متخصصة</div>
+      <div class="team-spec">أخصائية حجامة وتدليك علاجي</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">🌸</div>
+      <div class="team-name">زينب محسن</div>
+      <div class="team-role">Front Office Executive</div>
+      <div class="team-spec">مسؤولة استقبال وخدمة العملاء</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">💫</div>
+      <div class="team-name">ابتسام عز</div>
+      <div class="team-role">Front Desk Officer</div>
+      <div class="team-spec">موظفة الاستقبال والإدارة</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header reveal">
+    <div class="section-tag">📸 المعرض</div>
+    <h2 class="section-title">نتائج <span>حقيقية</span></h2>
+    <div class="divider"></div>
+  </div>
+  <p class="gallery-note">قبل وبعد – نتائج حقيقية من عملاء إيلورا سنتر</p>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span>🌸</span>
+        <p>علاجات البشرة</p>
+      </div>
+      <div class="gallery-label">قبل وبعد – علاجات البشرة</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span>💆</span>
+        <p>تنظيف عميق</p>
+      </div>
+      <div class="gallery-label">تنظيف عميق للمسام</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span>✨</span>
+        <p>هيدرافيشيال</p>
+      </div>
+      <div class="gallery-label">نتائج هيدرافيشيال</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span>💇</span>
+        <p>علاجات الشعر</p>
+      </div>
+      <div class="gallery-label">علاجات الشعر</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">
+        <span>⚡</span>
+        <p>الديرما بن</p>
+      </div>
+      <div class="gallery-label">الديرما بن</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag">💬 آراء عملائنا</div>
+    <h2 class="section-title" style="color:white;">ماذا يقول <span>عملاؤنا</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"نتائج رائعة وفريق محترف جداً. حضرت جلسة هيدرافيشيال وكانت تجربة مذهلة، بشرتي أصبحت أكثر نضارة وإشراقة."</p>
+      <div class="testimonial-author">— سارة م.</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"برنامج التغذية مع د. مصطفى غيّر حياتي. فقدت الوزن الزائد بطريقة آمنة وصحية، وأصبح لدي طاقة أكثر."</p>
+      <div class="testimonial-author">— منى ع.</div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"جلسات الحجامة مع ك. رنا كانت رائعة، خففت من آلام الظهر التي عانيت منها طويلاً. أنصح الجميع بالمركز."</p>
+      <div class="testimonial-author">— أحمد خ.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="booking-section" id="booking">
+  <div class="section-header reveal">
+    <div class="section-tag">📅 حجز موعد</div>
+    <h2 class="section-title">احجز <span>موعدك الآن</span></h2>
+    <p class="section-desc">سيتواصل معك فريقنا لتأكيد الموعد المناسب لك</p>
+    <div class="divider"></div>
+  </div>
+  <div class="booking-wrapper reveal">
+    <div class="booking-form" id="booking-form">
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" placeholder="أدخل اسمك الكامل" id="f-name">
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" placeholder="01XXXXXXXXX" id="f-phone">
+      </div>
+      <div class="form-group full">
+        <label>الخدمة المطلوبة</label>
+        <select id="f-service">
+          <option value="">اختر الخدمة</option>
+          <optgroup label="التغذية العلاجية">
+            <option>السمنة والنحافة</option>
+            <option>تغذية الأطفال</option>
+            <option>تغذية الأمراض</option>
+          </optgroup>
+          <optgroup label="علاجات البشرة">
+            <option>جلسة تنظيف بشرة</option>
+            <option>جلسة أكسجين (Oxygen Facial)</option>
+            <option>الديرما بن (Dermapen)</option>
+            <option>هيدرافيشيال (Hydrafacial)</option>
+            <option>التقشير الكيميائي</option>
+            <option>البلازما (PRP)</option>
+            <option>سكين بوستر</option>
+            <option>ديرما بلاننج</option>
+          </optgroup>
+          <optgroup label="علاجات الشعر">
+            <option>فرد علاجي بالكولاجين</option>
+            <option>بلازما للشعر (PRP)</option>
+            <option>ديرمابن + خلايا جذعية</option>
+          </optgroup>
+          <optgroup label="الحجامة والعلاج">
+            <option>الحجامة</option>
+            <option>سم النحل</option>
+            <option>تدليك علاجي</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>التاريخ المفضل</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="form-group">
+        <label>الوقت المفضل</label>
+        <select id="f-time">
+          <option>صباحاً (9 – 12)</option>
+          <option>ظهراً (12 – 4)</option>
+          <option>مساءً (4 – 9)</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>ملاحظات إضافية (اختياري)</label>
+        <textarea placeholder="أضف أي تفاصيل أو استفسارات..." id="f-notes"></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitForm()">إرسال طلب الحجز ✦</button>
+    </div>
+    <div class="success-msg" id="success-msg">
+      ✅ تم إرسال طلب حجزك بنجاح! سيتواصل معك فريقنا قريباً لتأكيد الموعد.
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">📞 تواصل معنا</div>
+    <h2 class="section-title">نحن هنا <span>من أجلك</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item reveal">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <h4>اتصل بنا</h4>
+          <a href="tel:01093568565">01093568565</a><br>
+          <a href="tel:01040114232">01040114232</a>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">💬</div>
+        <div class="contact-text">
+          <h4>واتساب</h4>
+          <a href="https://wa.me/201093568565" target="_blank">01093568565 – تواصل فوري</a>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <h4>العنوان</h4>
+          <p>قنا – مركز أبوتشت – عزبة البوصة بحري الموقف<br>بعد صيدلية د. خلف الله</p>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-text">
+          <h4>أوقات العمل</h4>
+          <p>السبت – الخميس: 9 ص – 9 م<br>الجمعة: متاح بموعد مسبق</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.2!2d32.49!3d26.17!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z26.17,32.49!5e0!3m2!1sar!2seg!4v1"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="موقع إيلورا سنتر">
+        </iframe>
+      </div>
+      <p style="text-align:center; margin-top:12px; font-size:13px; color:var(--text-light);">قنا – مركز أبوتشت – عزبة البوصة بحري</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="/mnt/user-data/uploads/3699.png" alt="Èloura Center" onerror="this.style.display='none'">
+      <p>مركز متخصص في التغذية العلاجية والتجميل غير الجراحي والحجامة. نقدم رعاية متميزة وخدمات احترافية لصحتكم وجمالكم.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="https://wa.me/201093568565" class="social-link">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>خدماتنا</h4>
+      <ul class="footer-links">
+        <li><a href="#nutrition">التغذية العلاجية</a></li>
+        <li><a href="#aesthetics">علاجات البشرة</a></li>
+        <li><a href="#aesthetics">علاجات الشعر</a></li>
+        <li><a href="#hijama">الحجامة</a></li>
+        <li><a href="#hijama">التدليك العلاجي</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل</h4>
+      <ul class="footer-links">
+        <li><a href="tel:01093568565">01093568565</a></li>
+        <li><a href="tel:01040114232">01040114232</a></li>
+        <li><a href="#booking">احجز موعداً</a></li>
+        <li><a href="#team">فريق العمل</a></li>
+        <li><a href="#contact">الموقع والخريطة</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 إيلورا سنتر – Èloura Center | جميع الحقوق محفوظة | قنا، مصر</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/201093568565" target="_blank" class="whatsapp-float" title="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Header scroll effect
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('main-header');
+    const backTop = document.getElementById('back-to-top');
+    if (window.scrollY > 80) {
+      header.classList.add('scrolled');
+      backTop.classList.add('visible');
+    } else {
+      header.classList.remove('scrolled');
+      backTop.classList.remove('visible');
+    }
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Tab switching
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    const nav = document.getElementById('mobile-nav');
+    nav.classList.toggle('open');
+  }
+
+  // Booking form
+  function submitForm() {
+    const name = document.getElementById('f-name').value;
+    const phone = document.getElementById('f-phone').value;
+    const service = document.getElementById('f-service').value;
+    if (!name || !phone || !service) {
+      alert('يرجى ملء الاسم ورقم الهاتف والخدمة المطلوبة');
+      return;
+    }
+    document.getElementById('booking-form').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  }
+</script>
+</body>
+</html>
